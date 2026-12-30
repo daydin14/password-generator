@@ -1,8 +1,12 @@
 # Dave's Password Generator
 
-Generate a cryptographically secure password, then split it into groups you can read and type back.
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![daisyUI](https://img.shields.io/badge/daisyUI-1ad1a5?style=for-the-badge&logo=daisyui&logoColor=white)](https://daisyui.com/)
 
-[daydin14.github.io/password-generator](https://daydin14.github.io/password-generator/)
+Generate a cryptographically secure password, then split it into groups you can read and type back.
 
 ## Screenshots
 
@@ -45,13 +49,13 @@ Open [http://localhost:5173/password-generator/](http://localhost:5173/password-
 
 ## Scripts
 
-| Script | What it does |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Typecheck and build `dist/` |
-| `npm run preview` | Serve the production build |
-| `npm run lint` | Run ESLint |
-| `npm test` | Run Vitest |
+| Script            | What it does                |
+| ----------------- | --------------------------- |
+| `npm run dev`     | Start the Vite dev server   |
+| `npm run build`   | Typecheck and build `dist/` |
+| `npm run preview` | Serve the production build  |
+| `npm run lint`    | Run ESLint                  |
+| `npm test`        | Run Vitest                  |
 
 ## GitHub Pages
 
