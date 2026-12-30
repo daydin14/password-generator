@@ -53,9 +53,52 @@ Open [http://localhost:5173/password-generator/](http://localhost:5173/password-
 | ----------------- | --------------------------- |
 | `npm run dev`     | Start the Vite dev server   |
 | `npm run build`   | Typecheck and build `dist/` |
+| `npm run build:extension` | Typecheck and build the Chrome extension into `dist-extension/`, then zip it |
 | `npm run preview` | Serve the production build  |
 | `npm run lint`    | Run ESLint                  |
 | `npm test`        | Run Vitest                  |
+
+## Chrome extension
+
+The extension is a compact password generator in Chrome’s side panel. Clicking the toolbar icon opens that panel. It uses the same generator as the website: length, character sets, dash groups, strength, and copy. **Open full app** goes to [https://daydin14.github.io/password-generator/](https://daydin14.github.io/password-generator/).
+
+The extension does not include Google Tag Manager or any other remote script. The website keeps `GTM-52WZGK5D`. The only permission is `sidePanel`, so the toolbar icon can open the panel. Copy uses the browser clipboard from the panel page. Passwords are generated with `crypto.getRandomValues`. The extension page Content Security Policy is `script-src 'self'`.
+
+### Load it unpacked
+
+```bash
+cd app
+npm install
+npm run build:extension
+```
+
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode**.
+3. Click **Load unpacked**.
+4. Choose the `app/dist-extension` folder.
+5. Click the toolbar icon. The generator opens in the side panel.
+
+Reload the extension on `chrome://extensions` after each rebuild.
+
+![Side panel with a generated password](docs/extension/panel-1280x800.png)
+
+![Side panel scrolled to Generate and Open full app](docs/extension/panel-actions-1280x800.png)
+
+### Releases
+
+`npm run build:extension` writes `app/dist-extension/` and `app/password-generator-extension-<version>.zip`. The manifest version is copied from `app/package.json`.
+
+Bump the version in `app/package.json` and merge that change to `master` to publish a release. [`.github/workflows/extension-release.yml`](.github/workflows/extension-release.yml) reads that version on every push to `master`, and when the workflow is started by hand on `master`. If the tag `v<version>` does not exist, it builds the extension, creates the tag, and publishes a GitHub Release with `password-generator-extension-<version>.zip`. If the tag already exists, the workflow does nothing. The first version is `1.0.0`, so merging this change publishes `v1.0.0`.
+
+### Chrome Web Store
+
+1. Register a [Chrome Web Store developer account](https://chrome.google.com/webstore/devconsole). There is a one-time registration fee.
+2. Build the zip with `npm run build:extension`.
+3. Upload `password-generator-extension-<version>.zip`. The zip has `manifest.json` at its root.
+4. Listing notes: short description `Generate a secure password in Chrome's side panel. Passwords stay on your device.` Icon: `app/extension/icons/icon-128.png`. Screenshots are 1280×800 in [`docs/extension/`](docs/extension/). Category: Productivity.
+5. Privacy: the extension does not collect or transmit user data. Generation and copy stay in the browser. It does not use analytics, and it does not request host permissions. The only permission is `sidePanel`. The website’s Google Tag Manager snippet is not part of the extension.
+
+After the listing exists, set `chromeWebStoreUrl` in [`app/src/config/extension.ts`](app/src/config/extension.ts) so the website link points at the store instead of the releases page.
 
 ## GitHub Pages
 

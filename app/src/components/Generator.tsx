@@ -49,7 +49,7 @@ function sameClasses(left: readonly CharacterClass[], right: readonly CharacterC
   return left.length === right.length && left.every((name, index) => name === right[index])
 }
 
-export default function Generator() {
+export default function Generator({ compact = false }: { compact?: boolean }) {
   const [length, setLength] = useState(DEFAULT_LENGTH)
   const [flags, setFlags] = useState(() => flagsFrom(DEFAULT_CLASSES))
   const [groupSize, setGroupSize] = useState<GroupSize>(0)
@@ -129,7 +129,7 @@ export default function Generator() {
       <h2 id="generator-title" className="sr-only">
         Password generator
       </h2>
-      <div className="border-b border-base-300 bg-base-200/70 p-4 sm:p-6">
+      <div className={`border-b border-base-300 bg-base-200/70 ${compact ? 'p-3' : 'p-4 sm:p-6'}`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
             <p className="text-xs font-semibold tracking-[0.16em] text-base-content/60 uppercase">
@@ -138,7 +138,7 @@ export default function Generator() {
             <p
               data-testid="password-output"
               aria-live="polite"
-              className="mt-2 min-w-0 break-all font-mono text-xl leading-relaxed tracking-wide sm:text-[1.7rem]"
+              className={`mt-2 min-w-0 break-all font-mono leading-relaxed tracking-wide ${compact ? 'text-lg' : 'text-xl sm:text-[1.7rem]'}`}
             >
               {displayed.split('-').map((group, index) => (
                 <span key={`${index}-${group}`}>
@@ -197,7 +197,7 @@ export default function Generator() {
       </div>
 
       <form
-        className="space-y-6 p-4 sm:p-6"
+        className={compact ? 'space-y-4 p-3' : 'space-y-6 p-4 sm:p-6'}
         onSubmit={(event) => {
           event.preventDefault()
           onGenerate()
@@ -227,16 +227,18 @@ export default function Generator() {
             step={1}
             value={length}
             className="range range-primary w-full"
-            aria-describedby="length-hint"
+            aria-describedby={compact ? undefined : 'length-hint'}
             onChange={(event) => updateLength(Number(event.target.value))}
           />
           <div className="mt-1 flex justify-between text-xs text-base-content/55">
             <span>{UI_MIN_LENGTH}</span>
             <span>{UI_MAX_LENGTH}</span>
           </div>
-          <p id="length-hint" className="mt-2 text-sm text-base-content/70">
-            Counts password characters only. Dashes are not included. Applies when you generate.
-          </p>
+          {compact ? null : (
+            <p id="length-hint" className="mt-2 text-sm text-base-content/70">
+              Counts password characters only. Dashes are not included. Applies when you generate.
+            </p>
+          )}
         </div>
 
         <fieldset>
@@ -265,23 +267,25 @@ export default function Generator() {
               )
             })}
           </div>
-          <p id="group-hint" className="mt-3 text-sm text-base-content/70">
-            {groupSize === 0
-              ? 'Grouping is off. Turn on 3, 4, or 5 to separate the password with dashes.'
-              : `Shape: ${pattern}. Copy includes the dashes.`}
-          </p>
+          {compact ? null : (
+            <p id="group-hint" className="mt-3 text-sm text-base-content/70">
+              {groupSize === 0
+                ? 'Grouping is off. Turn on 3, 4, or 5 to separate the password with dashes.'
+                : `Shape: ${pattern}. Copy includes the dashes.`}
+            </p>
+          )}
         </fieldset>
 
         <fieldset>
           <legend className="mb-3 font-medium">Character sets</legend>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className={`grid grid-cols-2 gap-3 ${compact ? '' : 'sm:grid-cols-4'}`}>
             {CLASS_OPTIONS.map((option) => {
               const checked = flags[option.id]
               const lastSelected = checked && selected.length === 1
               return (
                 <label
                   key={option.id}
-                  className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-box border p-3 ${
+                  className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-box border ${compact ? 'p-2' : 'items-start p-3'} ${
                     checked ? 'border-primary bg-primary/10' : 'border-base-300'
                   } ${lastSelected ? 'cursor-not-allowed opacity-80' : ''}`}
                 >
@@ -295,20 +299,30 @@ export default function Generator() {
                   />
                   <span>
                     <span className="block font-medium leading-tight">{option.label}</span>
-                    <span className="mt-1 block font-mono text-xs text-base-content/60">{option.hint}</span>
+                    {compact ? null : (
+                      <span className="mt-1 block font-mono text-xs text-base-content/60">{option.hint}</span>
+                    )}
                   </span>
                 </label>
               )
             })}
           </div>
-          <p id="charset-required" className="mt-3 text-sm text-base-content/70">
-            At least one set stays on, and the password includes a character from each set you select.
-          </p>
+          {compact ? (
+            <p id="charset-required" className="sr-only">
+              At least one set stays on, and the password includes a character from each set you select.
+            </p>
+          ) : (
+            <p id="charset-required" className="mt-3 text-sm text-base-content/70">
+              At least one set stays on, and the password includes a character from each set you select.
+            </p>
+          )}
+          {compact ? null : (
           <details className="mt-3 text-sm text-base-content/70">
             <summary className="cursor-pointer font-medium text-base-content/80">Symbol characters</summary>
             <p className="mt-2 font-mono break-all text-base-content">{CHARACTER_SETS.symbols}</p>
             <p className="mt-1">The hyphen is reserved for grouping, so a dash always marks a group boundary.</p>
           </details>
+          )}
         </fieldset>
 
         {stale ? (
