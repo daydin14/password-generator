@@ -1,4 +1,5 @@
 import Generator from './components/Generator'
+import { chromeExtensionHref } from './config/extension'
 import { useTheme } from './hooks/useTheme'
 
 export default function App() {
@@ -38,6 +39,16 @@ export default function App() {
           Length counts characters only. Dashes are separators, and copy keeps exactly what you see.
         </p>
         <Generator />
+        <p className="mt-6">
+          <a
+            className="link link-hover text-primary"
+            href={chromeExtensionHref()}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            Get the Chrome extension
+          </a>
+        </p>
       </main>
       <footer className="border-t border-base-300/80 bg-base-100/70">
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 px-4 py-6 text-sm text-base-content/70 sm:flex-row sm:items-center sm:justify-between">
